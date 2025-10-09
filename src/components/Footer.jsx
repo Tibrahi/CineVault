@@ -27,17 +27,17 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/trending" className="text-gray-400 hover:text-yellow-500 transition-colors">
+                <Link to="trending" className="text-gray-400 hover:text-yellow-500 transition-colors">
                   Trending
                 </Link>
               </li>
               <li>
-                <Link to="/popular" className="text-gray-400 hover:text-yellow-500 transition-colors">
+                <Link to="popular" className="text-gray-400 hover:text-yellow-500 transition-colors">
                   Popular
                 </Link>
               </li>
               <li>
-                <Link to="/top-rated" className="text-gray-400 hover:text-yellow-500 transition-colors">
+                <Link to="top-rated" className="text-gray-400 hover:text-yellow-500 transition-colors">
                   Top Rated
                 </Link>
               </li>
