@@ -518,7 +518,7 @@ function MovieDetail() {
                           <span className="text-xs text-gray-400">{info.description}</span>
                         </div>
                         <svg className="w-5 h-5 text-gray-400 group-hover:text-yellow-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4a2 2 0 00-2-2h-2a2 2 0 00-2 2v4a2 2 0 01-2 2H6" />
                         </svg>
                       </a>
                     ))}
@@ -665,7 +665,8 @@ function MovieDetail() {
                         <iframe
                           src={`https://www.youtube.com/embed/${video.key}`}
                           title={video.name}
-                          className="absolute inset-0 w-full h-full"
+                          className="absolute inset-0 w-full h-full min-h-[300px] min-w-full"
+                          style={{ width: '100%', height: '60vh', maxHeight: '80vh' }}
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                           allowFullScreen
                         ></iframe>
@@ -899,7 +900,8 @@ function MovieDetail() {
             <iframe
               src={`https://www.youtube.com/embed/${videoKey}?autoplay=1`}
               title={content.title}
-              className="w-full h-full rounded-lg"
+              className="w-full h-full rounded-lg min-h-[300px] min-w-full"
+              style={{ width: '100%', height: '60vh', maxHeight: '80vh' }}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             ></iframe>
