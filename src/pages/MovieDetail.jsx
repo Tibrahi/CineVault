@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { fetchMovieOrTv, img } from '../lib/tmdb';
+import Pagination from '../components/Pagination';
 
 function fmtRuntime(min) {
   if (!min || min <= 0) return 'N/A';
@@ -16,6 +17,8 @@ export default function MovieDetail() {
   const [activeTab, setActiveTab] = useState('overview');
   const [playingKey, setPlayingKey] = useState(null);
   const [heroLoaded, setHeroLoaded] = useState(false);
+  const [videoPage, setVideoPage] = useState(1);
+  const [similarPage, setSimilarPage] = useState(1);
 
   useEffect(() => {
     let cancelled = false;

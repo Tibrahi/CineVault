@@ -50,22 +50,22 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/movie/:id" element={<MovieDetail />} />
-            <Route path="/trending" element={<Browse key="trending" />} />
-            <Route path="/popular" element={<Browse key="popular" />} />
-            <Route path="/top-rated" element={<Browse key="top-rated" />} />
-            <Route path="/upcoming" element={<Browse key="upcoming" />} />
-            <Route path="/now-playing" element={<Browse key="now-playing" />} />
-            <Route path="/search" element={<Browse key="search" />} />
+            {/* Every header/footer nav link renders a filtered listing page */}
+            <Route path="/trending" element={<Browse key="trending" category="trending" />} />
+            <Route path="/popular" element={<Browse key="popular" category="popular" />} />
+            <Route path="/top-rated" element={<Browse key="top-rated" category="top-rated" />} />
+            <Route path="/upcoming" element={<Browse key="upcoming" category="upcoming" />} />
+            <Route path="/now-playing" element={<Browse key="now-playing" category="now-playing" />} />
+            <Route path="/search" element={<Browse key="search" category="search" />} />
             <Route path="/privacy" element={<Legal />} />
             <Route path="/terms" element={<Legal />} />
             <Route path="/cookies" element={<Legal />} />
             <Route path="/about" element={<Legal />} />
             <Route path="/contact" element={<Legal />} />
-            {/* Legacy footer links without leading slash */}
+            {/* Deep legacy links fall back to their listing page */}
             <Route path="/trending/*" element={<Navigate to="/trending" replace />} />
-            <Route path="trending" element={<Navigate to="/trending" replace />} />
-            <Route path="popular" element={<Navigate to="/popular" replace />} />
-            <Route path="top-rated" element={<Navigate to="/top-rated" replace />} />
+            <Route path="/popular/*" element={<Navigate to="/popular" replace />} />
+            <Route path="/top-rated/*" element={<Navigate to="/top-rated" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

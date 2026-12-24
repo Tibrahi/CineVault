@@ -1,6 +1,5 @@
-1) add cookies and also real working visitors cookie and also complete working as needed . 
-2) footer links not working based on what system will serve 
-3) also system is look like static page instead of being dynamic system ui and with high quality amination 
-4) add media which works not just visible one and make sure that everything render professional 
-5) improve system ui and display rendering 
-6) also favicon is the real icon use it everywhere 
+1) also favicon is the real icon use it everywhere 
+2) include pagination in this system cause like there are video which shown as 233+ '
+3) also remove that heade nav link if it not filter data as it must and show filtered data and also 
+4)improve display of company and legal in order to be display in full length and scrolled behaviour user friendly 
+
