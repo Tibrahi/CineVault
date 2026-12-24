@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { fetchMovieOrTv, img } from '../lib/tmdb';
 import Pagination from '../components/Pagination';
+import TrailerModal from '../components/TrailerModal';
 
 function fmtRuntime(min) {
   if (!min || min <= 0) return 'N/A';
@@ -19,6 +20,21 @@ export default function MovieDetail() {
   const [heroLoaded, setHeroLoaded] = useState(false);
   const [videoPage, setVideoPage] = useState(1);
   const [similarPage, setSimilarPage] = useState(1);
+  const tabsRef = useRef(null);
+
+  // Keep the tab panel in view: switching tabs or turning pages re-anchors
+  // the tab bar instead of stranding the user mid-page or at the footer.
+  const scrollTabsIntoView = (block = 'nearest') => {
+    tabsRef.current?.scrollIntoView({ behavior: 'smooth', block });
+  };
+  const switchTab = (key) => {
+    setActiveTab(key);
+    if (key === 'videos') setVideoPage(1);
+    if (key === 'similar') setSimilarPage(1);
+    scrollTabsIntoView();
+  };
+  const turnVideoPage = (p) => { setVideoPage(p); scrollTabsIntoView('start'); };
+  const turnSimilarPage = (p) => { setSimilarPage(p); scrollTabsIntoView('start'); };
 
   useEffect(() => {
     let cancelled = false;
@@ -30,6 +46,7 @@ export default function MovieDetail() {
         setHeroLoaded(false);
         setVideoPage(1);
         setSimilarPage(1);
+        setActiveTab('overview');
         if (!id) throw new Error('No title ID provided');
         const { type, data } = await fetchMovieOrTv(id);
         if (cancelled) return;
@@ -71,11 +88,6 @@ export default function MovieDetail() {
     run();
     return () => { cancelled = true; };
   }, [id]);
-
-  const trailerUrl = useMemo(
-    () => (playingKey ? `https://www.youtube.com/embed/${playingKey}?autoplay=1&rel=0` : null),
-    [playingKey]
-  );
 
   if (loading) {
     return (
@@ -160,7 +172,7 @@ export default function MovieDetail() {
                     ▶ Play Trailer
                   </button>
                 )}
-                <button onClick={() => setActiveTab('videos')}
+                <button onClick={() => switchTab('videos')}
                   className="rounded-xl border border-white/20 bg-white/5 px-5 py-2.5 font-semibold text-white backdrop-blur transition hover:bg-white/10">
                   All videos
                 </button>
@@ -173,9 +185,9 @@ export default function MovieDetail() {
       {/* Body */}
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <div className="flex gap-1 border-b border-white/10" role="tablist" aria-label="Title sections">
+          <div ref={tabsRef} className="flex scroll-mt-24 gap-1 border-b border-white/10" role="tablist" aria-label="Title sections">
             {tabs.map(([key, label]) => (
-              <button key={key} role="tab" aria-selected={activeTab === key} onClick={() => setActiveTab(key)}
+              <button key={key} role="tab" aria-selected={activeTab === key} onClick={() => switchTab(key)}
                 className={`-mb-px px-4 py-2.5 text-sm font-semibold transition ${activeTab === key ? 'border-b-2 border-yellow-500 text-yellow-400' : 'text-gray-400 hover:text-white'}`}>
                 {label}
               </button>
@@ -271,7 +283,7 @@ export default function MovieDetail() {
                     </button>
                   ))}
                 </div>
-                <Pagination page={videoPage} totalPages={Math.ceil(content.videos.length / 6)} onChange={setVideoPage} />
+                <Pagination page={videoPage} totalPages={Math.ceil(content.videos.length / 6)} onChange={turnVideoPage} />
                 </>
               )}
             </div>
@@ -298,7 +310,7 @@ export default function MovieDetail() {
                     </Link>
                   ))}
                 </div>
-                <Pagination page={similarPage} totalPages={Math.ceil(content.similar.length / 12)} onChange={setSimilarPage} />
+                <Pagination page={similarPage} totalPages={Math.ceil(content.similar.length / 12)} onChange={turnSimilarPage} />
                 </>
               )}
             </div>
@@ -326,20 +338,7 @@ export default function MovieDetail() {
         </aside>
       </div>
 
-      {trailerUrl && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label={`${content.title} trailer`} onClick={() => setPlayingKey(null)}>
-          <div className="video-modal w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-2 flex items-center justify-between">
-              <p className="truncate text-sm font-semibold text-white">{content.title} — Trailer</p>
-              <button onClick={() => setPlayingKey(null)} aria-label="Close trailer" className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20">✕</button>
-            </div>
-            <div className="aspect-video overflow-hidden rounded-xl ring-1 ring-white/15">
-              <iframe key={playingKey} src={trailerUrl} title={`${content.title} trailer`} className="h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
-            </div>
-          </div>
-        </div>
-      )}
+      <TrailerModal title={content.title} videoKey={playingKey} onClose={() => setPlayingKey(null)} />
     </div>
   );
 }
