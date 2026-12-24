@@ -40,7 +40,7 @@ export const tmdb = {
 };
 
 export async function fetchMovieOrTv(id) {
-  // Try movie first, fall back to TV — mirrors previous behaviour without axios
+  // Try movie first, fall back to TV using native fetch
   try {
     const data = await tmdb.movie(id);
     return { type: 'movie', data };

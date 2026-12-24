@@ -6,17 +6,22 @@ const DEFAULTS = { necessary: true, analytics: false, marketing: false };
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
   const [customizing, setCustomizing] = useState(false);
-  const [prefs, setPrefs] = useState(DEFAULTS);
+  const [prefs, setPrefs] = useState(() => {
+    const consent = getConsent();
+    return consent
+      ? { necessary: true, analytics: !!consent.analytics, marketing: !!consent.marketing }
+      : DEFAULTS;
+  });
   const [visitor, setVisitor] = useState(null);
 
   useEffect(() => {
-    const consent = getConsent();
-    if (!consent) {
+    // Sync external cookie store into state on mount (one-time read, not derived state).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setVisitor(trackVisit());
+    if (!getConsent()) {
       const t = setTimeout(() => setVisible(true), 900);
       return () => clearTimeout(t);
     }
-    setPrefs({ necessary: true, analytics: !!consent.analytics, marketing: !!consent.marketing });
-    setVisitor(trackVisit());
   }, []);
 
   useEffect(() => {

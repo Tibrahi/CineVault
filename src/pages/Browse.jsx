@@ -29,11 +29,16 @@ export default function Browse() {
   const isSearch = category === 'search';
   const conf = CONFIG[category];
 
-  useEffect(() => {
+  // Reset pagination when the browsed collection changes (render-phase
+  // adjustment per React docs: store previous key, reset when it changes).
+  const collectionKey = `${category}|${query}`;
+  const [prevKey, setPrevKey] = useState(collectionKey);
+  if (prevKey !== collectionKey) {
+    setPrevKey(collectionKey);
     setMovies([]);
     setPage(1);
     setTotalPages(1);
-  }, [category, query]);
+  }
 
   useEffect(() => {
     let cancelled = false;

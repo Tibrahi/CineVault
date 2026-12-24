@@ -6,68 +6,85 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color-scheme: light dark;
+  color-scheme: dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #030712;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: #030712;
 }
+
+/* ---------- Motion system ---------- */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroZoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(24px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.page-enter { animation: pageEnter .45s ease both; }
+.hero-img { animation: heroZoom 7s ease-out both; }
+.hero-text { animation: heroRise .7s cubic-bezier(.22,.61,.36,1) both; }
+.video-modal { animation: modalIn .25s ease both; }
+.cookie-pop { animation: popIn .35s cubic-bezier(.22,.61,.36,1) both; }
+.mobile-menu { animation: pageEnter .25s ease both; }
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.13) 50%, rgba(255,255,255,.06) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,.61,.36,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Movie card polish */
+.movie-card img { will-change: transform, opacity; }
 
 /* Custom Scrollbar Styles */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0f1c; border-radius: 5px; }
+::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 5px; transition: background 0.2s ease; }
+::-webkit-scrollbar-thumb:hover { background: #eab308; }
+* { scrollbar-width: thin; scrollbar-color: #3f3f46 #0a0f1c; }
 
-::-webkit-scrollbar-track {
-  background: #1a1a1a;
-  border-radius: 5px;
-}
+.movie-scrollbar { scrollbar-width: thin; scrollbar-color: #eab308 #0a0f1c; }
+.movie-scrollbar::-webkit-scrollbar { height: 8px; }
+.movie-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,.04); border-radius: 4px; }
+.movie-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(to right, #facc15, #d97706); border-radius: 4px; }
+.movie-scrollbar::-webkit-scrollbar-thumb:hover { background: #facc15; cursor: pointer; }
 
-::-webkit-scrollbar-thumb {
-  background: #4a4a4a;
-  border-radius: 5px;
-  transition: background 0.2s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #666666;
-}
-
-/* Firefox Scrollbar Styles */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #4a4a4a #1a1a1a;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  
-  /* Light Mode Scrollbar Styles */
-  ::-webkit-scrollbar-track {
-    background: #f1f1f1;
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-  }
-  
-  ::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
-  }
-  
-  * {
-    scrollbar-color: #c1c1c1 #f1f1f1;
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
 }
