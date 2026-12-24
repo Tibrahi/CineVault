@@ -28,6 +28,8 @@ export default function MovieDetail() {
         setError(null);
         setPlayingKey(null);
         setHeroLoaded(false);
+        setVideoPage(1);
+        setSimilarPage(1);
         if (!id) throw new Error('No title ID provided');
         const { type, data } = await fetchMovieOrTv(id);
         if (cancelled) return;
@@ -249,8 +251,12 @@ export default function MovieDetail() {
               {content.videos.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-white/15 p-8 text-center text-sm text-gray-400">No videos available for this title yet.</p>
               ) : (
+                <>
+                <p className="mb-3 text-xs text-gray-500">
+                  Showing {Math.min((videoPage - 1) * 6 + 1, content.videos.length)}–{Math.min(videoPage * 6, content.videos.length)} of {content.videos.length} videos
+                </p>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {content.videos.map((v) => (
+                  {content.videos.slice((videoPage - 1) * 6, videoPage * 6).map((v) => (
                     <button key={v.key} onClick={() => setPlayingKey(v.key)} className="group overflow-hidden rounded-xl border border-white/10 bg-white/[.03] text-left transition hover:border-yellow-500/40">
                       <div className="relative aspect-video bg-black">
                         <img src={`https://i.ytimg.com/vi/${v.key}/hqdefault.jpg`} alt={v.name} loading="lazy" className="h-full w-full object-cover opacity-90 transition group-hover:opacity-100" />
@@ -265,6 +271,8 @@ export default function MovieDetail() {
                     </button>
                   ))}
                 </div>
+                <Pagination page={videoPage} totalPages={Math.ceil(content.videos.length / 6)} onChange={setVideoPage} />
+                </>
               )}
             </div>
           )}
@@ -274,8 +282,12 @@ export default function MovieDetail() {
               {content.similar.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-white/15 p-8 text-center text-sm text-gray-400">No similar titles found.</p>
               ) : (
+                <>
+                <p className="mb-3 text-xs text-gray-500">
+                  Showing {Math.min((similarPage - 1) * 12 + 1, content.similar.length)}–{Math.min(similarPage * 12, content.similar.length)} of {content.similar.length} titles
+                </p>
                 <div className="grid grid-cols-3 gap-4 sm:grid-cols-4">
-                  {content.similar.slice(0, 12).map((s) => (
+                  {content.similar.slice((similarPage - 1) * 12, similarPage * 12).map((s) => (
                     <Link key={s.id} to={`/movie/${s.id}`} className="group">
                       {s.poster_path ? (
                         <img src={img(s.poster_path, 'w342')} alt={s.title || s.name} loading="lazy" className="aspect-[2/3] w-full rounded-lg object-cover ring-1 ring-white/10 transition group-hover:ring-yellow-500/40" />
@@ -286,6 +298,8 @@ export default function MovieDetail() {
                     </Link>
                   ))}
                 </div>
+                <Pagination page={similarPage} totalPages={Math.ceil(content.similar.length / 12)} onChange={setSimilarPage} />
+                </>
               )}
             </div>
           )}
