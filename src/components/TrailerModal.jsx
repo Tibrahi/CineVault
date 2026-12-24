@@ -2,15 +2,20 @@ import { useEffect } from 'react';
 
 // Full cinematic trailer player: near-fullscreen, backdrop blur, title bar.
 export default function TrailerModal({ title, videoKey, onClose }) {
+  // Only lock page scroll while the player is actually open. The host page
+  // keeps this component mounted (rendering null) when closed, so an
+  // unconditional lock would freeze scrolling on the whole detail page.
   useEffect(() => {
+    if (!videoKey) return;
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      document.body.style.overflow = prev;
     };
-  }, [onClose]);
+  }, [onClose, videoKey]);
 
   if (!videoKey) return null;
 
